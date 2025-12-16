@@ -1,0 +1,1 @@
+ALTER TABLE "guestbook" ALTER COLUMN "password" DROP NOT NULL;

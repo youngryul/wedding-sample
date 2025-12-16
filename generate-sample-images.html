@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>샘플 이미지 생성 도구</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .container {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            margin: 10px;
+            display: block;
+        }
+        .info {
+            margin: 10px 0;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>웨딩 청첩장 샘플 이미지 생성 도구</h1>
+        <p>이 도구는 간단한 샘플 이미지를 생성합니다. 실제 사용 시에는 본인의 사진으로 교체하세요.</p>
+        
+        <div class="info">
+            <h3>사용 방법:</h3>
+            <ol>
+                <li>아래 버튼을 클릭하여 샘플 이미지를 생성합니다.</li>
+                <li>생성된 이미지를 마우스 오른쪽 클릭하여 저장합니다.</li>
+                <li>저장한 이미지를 해당 폴더에 넣습니다.</li>
+            </ol>
+        </div>
+
+        <div id="images"></div>
+    </div>
+
+    <script>
+        const imageConfigs = [
+            { name: 'main.webp', width: 1920, height: 1080, color: '#FDF2F8', text: '메인 배경' },
+            { name: 'second.webp', width: 1200, height: 800, color: '#FCE7F3', text: '인사말 섹션' },
+            { name: 'man.png', width: 800, height: 1200, color: '#E0E7FF', text: '신랑 프로필' },
+            { name: 'woman.png', width: 800, height: 1200, color: '#F3E8FF', text: '신부 프로필' },
+            { name: 'movie.webp', width: 1200, height: 800, color: '#FDF2F8', text: '갤러리 대표' },
+        ];
+
+        function createImage(config) {
+            const canvas = document.createElement('canvas');
+            canvas.width = config.width;
+            canvas.height = config.height;
+            const ctx = canvas.getContext('2d');
+
+            // 배경색
+            ctx.fillStyle = config.color;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 텍스트
+            ctx.fillStyle = '#666';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(config.text, canvas.width / 2, canvas.height / 2);
+
+            // 작은 텍스트
+            ctx.font = '24px Arial';
+            ctx.fillText(`${config.width} x ${config.height}`, canvas.width / 2, canvas.height / 2 + 60);
+
+            const container = document.createElement('div');
+            container.style.margin = '20px 0';
+            
+            const label = document.createElement('p');
+            label.textContent = `${config.name} (${config.width}x${config.height})`;
+            label.style.fontWeight = 'bold';
+            
+            const downloadBtn = document.createElement('button');
+            downloadBtn.textContent = '다운로드';
+            downloadBtn.onclick = () => {
+                canvas.toBlob((blob) => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = config.name;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                }, config.name.endsWith('.png') ? 'image/png' : 'image/webp', 0.9);
+            };
+
+            container.appendChild(label);
+            container.appendChild(canvas);
+            container.appendChild(downloadBtn);
+            
+            return container;
+        }
+
+        imageConfigs.forEach(config => {
+            document.getElementById('images').appendChild(createImage(config));
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,45 @@
+{
+  "name": "wedding-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@supabase/supabase-js": "^2.81.1",
+    "canvas": "^3.2.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "framer-motion": "^10.16.4",
+    "http-server": "^14.1.1",
+    "lucide-react": "^0.292.0",
+    "postgres": "^3.4.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "serve": "^14.2.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.1.0",
+    "autoprefixer": "^10.4.16",
+    "drizzle-kit": "^0.31.6",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.3.5",
+    "vite": "^4.5.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "npx serve -s dist -l 5000",
+    "start:windows": "npx serve -s dist -l 5000",
+    "railway:build": "npm run build",
+    "railway:start": "npx serve -s dist -l ${PORT:-5000}",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio",
+    "db:drop": "drizzle-kit drop",
+    "db:check": "drizzle-kit check",
+    "generate:images": "node scripts/create-sample-images.js",
+    "download:images": "node scripts/download-wedding-images.js"
+  }
+}
